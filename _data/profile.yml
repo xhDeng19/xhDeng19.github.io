@@ -44,7 +44,7 @@ short_bio: >-
   </p>
 
   <p>
-    I plan to apply to Ph.D. programs for Fall 2027 admission.
+    I plan to apply to Ph.D. programs for fall 2027 admission.
     I welcome discussions and potential collaborations related
     to my research interests.
   </p>
@@ -55,6 +55,7 @@ short_bio: >-
 
 
 portrait_url: /assets/images/photos/portrait.jpg
+portrait_dark_url: /assets/images/photos/portrait_dark_mode.jpg
 portrait_caption: >-
   Hi!
 

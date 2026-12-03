@@ -1,0 +1,8 @@
+<span class="portrait-stack">
+    <img class="{{ include.image_class }}" src="{{ site.data.profile.portrait_url | relative_url }}"
+         width="825" height="1020" alt="Portrait of {{ site.data.profile.primary_name | escape }}">
+    {% if site.data.profile.portrait_dark_url %}
+    <img class="{{ include.image_class }} portrait-dark" src="{{ site.data.profile.portrait_dark_url | relative_url }}"
+         width="825" height="1020" alt="">
+    {% endif %}
+</span>

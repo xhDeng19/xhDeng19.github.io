@@ -1,6 +1,14 @@
 <nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        <a class="navbar-brand mr-0 mr-sm-3" href="{{ '/' | relative_url }}"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        {% if include.theme_toggle %}
+        <button id="theme-toggle" class="btn btn-sm btn-outline-secondary rounded-pill ml-auto ml-sm-3 mr-1 mr-sm-0 order-sm-last" type="button" aria-label="Dark mode" hidden>
+            <span class="theme-actions" aria-hidden="true">
+                <span class="theme-action-dark"><i class="fas fa-moon"></i> Dark mode</span>
+                <span class="theme-action-light"><i class="fas fa-sun"></i> Light mode</span>
+            </span>
+        </button>
+        {% endif %}
         <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
             <i class="fas fa-map"></i> Menu
         </button>

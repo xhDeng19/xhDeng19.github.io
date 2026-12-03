@@ -81,7 +81,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .navbar {
-    background-color: rgba(255, 255, 255, 0.6) !important;
+    background-color: var(--navbar-background, rgba(255, 255, 255, 0.6)) !important;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 }
@@ -128,4 +128,114 @@ div.lazy {
 
 .email-text {
     font-family: Source Code Pro, monospace;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --navbar-background: rgba(24, 31, 41, 0.94);
+    --surface: #1e2733;
+    --text: #edf1f6;
+    --muted: #b5c1cf;
+    --border: #435163;
+}
+
+[data-theme="dark"] body.bg-light {
+    background-color: #141a22 !important;
+    color: var(--text);
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .img-thumbnail {
+    background-color: var(--surface) !important;
+}
+
+[data-theme="dark"] .text-body {
+    color: var(--text) !important;
+}
+
+[data-theme="dark"] .text-muted {
+    color: var(--muted) !important;
+}
+
+[data-theme="dark"] a {
+    color: #90c6ff;
+}
+
+[data-theme="dark"] a:hover {
+    color: #c1e0ff;
+}
+
+[data-theme="dark"] hr,
+[data-theme="dark"] .img-thumbnail,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom {
+    border-color: var(--border) !important;
+}
+
+[data-theme="dark"] #theme-toggle {
+    color: var(--text);
+    border-color: #758499;
+}
+
+[data-theme="dark"] #theme-toggle:hover {
+    background-color: #344354;
+}
+
+@media (max-width: 359.98px) {
+    #theme-toggle i {
+        display: none;
+    }
+}
+
+#theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Stacking both states reserves one stable footprint throughout the fade. */
+.portrait-stack,
+.theme-actions {
+    display: inline-grid;
+    vertical-align: middle;
+}
+
+.portrait-stack > img,
+.theme-actions > span {
+    grid-area: 1 / 1;
+}
+
+.portrait-stack > img {
+    width: auto;
+    height: 48px;
+}
+
+@media (min-width: 768px) {
+    .portrait-stack > img {
+        height: 200px;
+    }
+}
+
+.portrait-dark {
+    pointer-events: none;
+}
+
+.portrait-dark,
+.theme-action-light,
+[data-theme="dark"] .theme-action-dark {
+    opacity: 0;
+}
+
+[data-theme="dark"] .portrait-dark.is-ready,
+[data-theme="dark"] .theme-action-light {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-animated :where(body, .navbar, .navbar-toggler, #theme-toggle, .bg-white,
+                           .img-thumbnail, .text-body, .text-muted, a, hr, .border-top,
+                           .border-bottom, .portrait-dark, .theme-actions > span) {
+        transition-property: color, background-color, border-color, opacity;
+        transition-duration: 240ms;
+        transition-timing-function: ease-in-out;
+    }
 }

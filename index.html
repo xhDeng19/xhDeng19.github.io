@@ -18,9 +18,16 @@ navbar_title: Home
 
 {% if site.data.display.homepage.show_selected_publications %}
     {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Publications'
+    {% include widgets/publication_card.html publications=pubs %}
+{% endif %}
+
+{% if site.data.display.homepage.show_manuscripts and site.manuscripts.size > 0 %}
+    {% assign manuscripts = site.manuscripts | sort: "title" %}
+    {%
+        include widgets/publication_card.html
+        publications=manuscripts
+        title='<i class="fas fa-file-lines"></i> Manuscripts'
+        archive_url='/manuscripts'
+        archive_label='All manuscripts'
     %}
 {% endif %}

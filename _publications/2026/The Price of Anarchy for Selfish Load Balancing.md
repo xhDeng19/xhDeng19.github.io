@@ -2,9 +2,9 @@
 title:          "The Price of Anarchy for Selfish Load Balancing"
 date:           2026-04-02
 selected:       true
+pub_pre:        "Accepted at the "
 pub:            "67th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2026)"
-# pub_pre:        "Submitted to "
-# pub_post:       'Under review.'
+pub_post:       "."
 #pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Spotlight</span>'
 #pub_date:       "2026"
 #semantic_scholar_id: 204e3073870fae3d05bcbc2f6a8e263d9b72e776  # use this to retrieve citation count
