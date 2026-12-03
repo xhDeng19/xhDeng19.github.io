@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col">
         <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-5">
+            <div class="card-body p-4 p-md-5">
                 <div class="row">
                     <div class="col">
                         {% if site.data.profile.portrait_url %}
@@ -12,15 +12,15 @@
                         </div>
                         {% endif %}
 
-                        <div class="d-flex">
-                            <h1 class="font-weight-normal">
+                        <div class="d-flex justify-content-center justify-content-md-start">
+                            <h1 class="profile-name font-weight-normal">
                                 {{ site.data.profile.primary_name }} <small>{{ site.data.profile.secondary_name }}</small>
                             </h1>
                             {% if site.data.profile.portrait_url %}
-                            <div class="ml-auto d-md-none">
+                            <div class="d-md-none">
                                 <a target="_blank" href="{{ site.data.profile.portrait_url | relative_url }}"
                                    {% if site.data.profile.portrait_dark_url %}data-dark-portrait="{{ site.data.profile.portrait_dark_url | relative_url }}"{% endif %}>
-                                    {% include widgets/profile_portrait.html image_class="rounded-circle" %}
+                                    {% include widgets/profile_portrait.html image_class="img-thumbnail rounded-0" %}
                                 </a>
                             </div>
                             {% endif %}

@@ -206,7 +206,20 @@ div.lazy {
 
 .portrait-stack > img {
     width: auto;
-    height: 48px;
+    height: 160px;
+}
+
+@media (max-width: 767.98px) {
+    /* The navbar shows the name; keep the page heading for screen readers. */
+    .profile-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 @media (min-width: 768px) {
