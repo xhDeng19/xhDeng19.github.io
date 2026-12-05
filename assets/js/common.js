@@ -1,6 +1,7 @@
 // aHR0cHM6Ly9naXRodWIuY29tL2x1b3N0MjYvYWNhZGVtaWMtaG9tZXBhZ2U=
 $(function () {
-    lazyLoadOptions = {
+    const lazyLoadOptions = {
+        bind: 'event',
         scrollDirection: 'vertical',
         effect: 'fadeIn',
         effectTime: 300,
@@ -19,24 +20,28 @@ $(function () {
                 element.css('background-position', 'center');
             }
         }
+    };
+
+    function initializeWidgets(scope) {
+        const $scope = $(scope);
+        $scope.find('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
+        $scope.find('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
+        $scope.find('[data-toggle="tooltip"]').tooltip();
+
+        const $grid = $scope.find('.grid');
+        if ($grid.length) {
+            $grid.masonry({percentPosition: true, itemSelector: '.grid-item', columnWidth: '.grid-sizer'});
+            const layout = () => $grid.masonry('layout');
+            $grid.imagesLoaded().progress(layout);
+            $scope.find('.lazy').on('load', layout);
+        }
     }
 
-    $('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
-    $('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
-
-    $('[data-toggle="tooltip"]').tooltip()
-
-    var $grid = $('.grid').masonry({
-        "percentPosition": true,
-        "itemSelector": ".grid-item",
-        "columnWidth": ".grid-sizer"
+    let current = document.querySelector('main') || document;
+    initializeWidgets(current);
+    document.addEventListener('sectionchange', ({ detail: { main, firstVisit } }) => {
+        $(current).find('[data-toggle="tooltip"][aria-describedby]').tooltip('hide');
+        current = main;
+        if (firstVisit) initializeWidgets(main);
     });
-    // layout Masonry after each image loads
-    $grid.imagesLoaded().progress(function () {
-        $grid.masonry('layout');
-    });
-
-    $(".lazy").on("load", function () {
-        $grid.masonry('layout');
-    });
-})
+});

@@ -1,4 +1,31 @@
 @charset "utf-8";
+
+/* Short archive pages and the longer homepage share a centered, fixed navbar. */
+html {
+    overflow-y: scroll;
+}
+
+@supports (scrollbar-gutter: stable) {
+    html {
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .navbar .nav-link {
+        transition: color 85ms ease-out;
+    }
+    .section-entry #section-view {
+        animation: section-enter 85ms ease-out;
+    }
+}
+
+@keyframes section-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 body {
     font-family: "Lato", sans-serif;
     font-weight: 400;
