@@ -16,14 +16,30 @@ html {
     .navbar .nav-link {
         transition: color 85ms ease-out;
     }
-    .section-entry #section-view {
-        animation: section-enter 85ms ease-out;
-    }
 }
 
-@keyframes section-enter {
-    from { opacity: 0; }
-    to { opacity: 1; }
+/* Blend the content while leaving the fixed navbar live and clickable. */
+:root {
+    view-transition-name: none;
+}
+
+#section-view {
+    view-transition-name: section-content;
+}
+
+::view-transition-group(section-content) {
+    animation-name: none;
+    animation-duration: 125ms;
+    animation-timing-function: ease-out;
+}
+
+::view-transition-old(section-content) {
+    translate: 0 var(--section-old-offset, 0px);
+}
+
+::view-transition {
+    pointer-events: none;
+    clip-path: inset(var(--navbar-height, 0px) 0 0);
 }
 
 body {

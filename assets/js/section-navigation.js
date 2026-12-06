@@ -2,6 +2,7 @@
     if (!window.navigation) return;
 
     const view = document.getElementById("section-view");
+    const navbar = document.querySelector(".navbar");
     const links = [...document.querySelectorAll("#navbarResponsive .nav-link")];
     const pathKey = path => path.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/$/, "");
     const routes = new Map(links.map(link => [pathKey(link.pathname), link]));
@@ -42,15 +43,11 @@
     }
 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    let fade;
-    function fadeTo(opacity, duration) {
-        const from = Number(getComputedStyle(view).opacity);
-        fade?.cancel();
-        view.style.opacity = opacity;
-        if (reducedMotion.matches || from === opacity) return;
-        fade = view.animate([{ opacity: from }, { opacity }], { duration, easing: "ease-out" });
-        return fade.finished.catch(() => {}); // A newer navigation can interrupt the fade.
-    }
+    const rootStyle = document.documentElement.style;
+    // The snapshots paint above the live page. Leave the collapsing mobile navbar clear.
+    new ResizeObserver(() => {
+        rootStyle.setProperty("--navbar-height", navbar.getBoundingClientRect().bottom + "px");
+    }).observe(navbar);
 
     function highlight(selected) {
         for (const link of links) {
@@ -97,11 +94,6 @@
         event.intercept({ scroll: "manual", handler: async () => {
             highlight(routes.get(key));
             if (window.jQuery?.fn.collapse) window.jQuery("#navbarResponsive.show").collapse("hide");
-            event.signal.addEventListener("abort", () => {
-                fade?.cancel();
-                view.style.opacity = "";
-            }, { once: true });
-
             let next;
             try {
                 next = await loadSection(key);
@@ -110,17 +102,33 @@
                 return;
             }
             if (event.signal.aborted) return;
-            const switching = next !== current;
-            const animate = switching && !event.hasUAVisualTransition;
-            if (animate) await fadeTo(0, 40);
-            if (event.signal.aborted) return;
-            if (switching) mount(next);
-            // Restore after the destination has its full height. Fragment scrolling is separate.
-            const saved = scrollPositions.get(event.destination.key);
-            if (event.navigationType === "traverse" && saved) window.scrollTo(...saved);
-            else if (url.hash || event.navigationType === "traverse") event.scroll();
-            else window.scrollTo(0, 0);
-            if (animate) await fadeTo(1, 85);
+            function showDestination() {
+                // A skipped transition can still call its update after a newer click.
+                if (event.signal.aborted) return;
+                if (next !== current) mount(next);
+                const saved = scrollPositions.get(event.destination.key);
+                if (event.navigationType === "traverse" && saved) window.scrollTo(...saved);
+                else if (url.hash || event.navigationType === "traverse") event.scroll();
+                else window.scrollTo(0, 0);
+            }
+            if (next === current || reducedMotion.matches || event.hasUAVisualTransition ||
+                !document.startViewTransition) {
+                showDestination();
+                return;
+            }
+            const oldTop = view.getBoundingClientRect().top;
+            const transition = document.startViewTransition(() => {
+                showDestination();
+                // Keep the outgoing image at its original viewport position after scroll restoration.
+                rootStyle.setProperty("--section-old-offset", (oldTop - view.getBoundingClientRect().top) + "px");
+            });
+            const skip = () => transition.skipTransition();
+            event.signal.addEventListener("abort", skip, { once: true });
+            try {
+                await transition.finished;
+            } finally {
+                event.signal.removeEventListener("abort", skip);
+            }
         } });
     });
 
